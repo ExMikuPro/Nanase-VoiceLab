@@ -1,0 +1,17 @@
+{
+  "name": "Shione",
+  "status": "可编辑的音色实验草案",
+  "language": "Japanese",
+  "description": "Clear, bright young feminine voice.",
+  "pitch": "Slightly high pitch.",
+  "timbre": "Clear, focused resonance.",
+  "pace": "Conversational pace.",
+  "emotions": [
+    "Cheerful and friendly.",
+    "Quietly curious."
+  ],
+  "pronunciation": "Natural Tokyo Japanese accent.",
+  "test_line": "おはよう！今日は何をしようか？",
+  "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-VoiceDesign-8bit",
+  "revision": "f90d617701d9f7f4ca499291e0b57f2b3c2fd2ee"
+}

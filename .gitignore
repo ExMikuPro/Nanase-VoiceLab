@@ -1,0 +1,10 @@
+.venv/
+.env
+__pycache__/
+.DS_Store
+logs/
+outputs/
+*.safetensors
+*.npz
+.cache/
+.ruff_cache/

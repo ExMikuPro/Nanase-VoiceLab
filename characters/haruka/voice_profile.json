@@ -1,0 +1,17 @@
+{
+  "name": "Haruka",
+  "status": "可编辑的音色实验草案",
+  "language": "Japanese",
+  "description": "Warm, soft feminine voice.",
+  "pitch": "Middle register.",
+  "timbre": "Rounded vowels, gentle onset.",
+  "pace": "Measured pace with short pauses.",
+  "emotions": [
+    "Calm and reassuring.",
+    "Lightly amused."
+  ],
+  "pronunciation": "Natural standard Japanese.",
+  "test_line": "大丈夫。ゆっくり、一緒に考えよう。",
+  "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-VoiceDesign-8bit",
+  "revision": "f90d617701d9f7f4ca499291e0b57f2b3c2fd2ee"
+}

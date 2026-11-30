@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light"><link rel="icon" href="data:,">
+<title>视频台本配音 · Nanase VoiceLab</title>
+<link rel="stylesheet" href="/assets/studio.css"><link rel="stylesheet" href="/assets/journey.css">
+<script defer src="/assets/natural-auditions.js"></script>
+<script defer src="/assets/journey.js"></script>
+</head>
+<body>
+<header><div class="brand"><i aria-hidden="true">∿</i>Nanase <b>VoiceLab</b></div><a href="/">角色试音室</a></header>
+<main>
+<div class="mast"><h1>视频台本配音</h1><span>Mio Compiler Journey</span></div>
+<details id="natural" class="auditions">
+<summary><strong>自然中文女声对比</strong><span>10 组 · 每组 3 遍</span></summary>
+<div class="audition-body">
+<p class="passage natural-text" id="natural-text"></p>
+<div class="natural-tools"><button type="button" id="natural-blind" aria-pressed="false" disabled>打乱顺序盲听</button>
+<button type="button" id="natural-reset" hidden>恢复建议顺序</button>
+<small>各组同一遍使用相同种子，可按相同遍次横向比较。</small></div>
+<div id="natural-cards" class="candidates"></div><output id="natural-status" role="status"></output>
+</div></details>
+<details id="auditions" class="auditions">
+<summary><strong>中文女声试音</strong><span id="audition-summary">试听并挑选旁白</span></summary>
+<div class="audition-body"><p class="passage" id="passage"></p>
+<div id="candidates" class="candidates"></div><output id="audition-status" role="status"></output></div>
+</details>
+<div class="desk">
+<section class="source"><h2>导入台本</h2>
+<div id="drop"><div class="filemark" aria-hidden="true">♫</div><b>将台词 JSON 拖到这里</b>
+<p>拖入 script.json 即开始配音，自动读取同集时长清单。也可以将台本和清单一起拖入。</p>
+<label class="pick" for="files">选择 JSON 文件<input id="files" type="file" multiple accept=".json,application/json"></label></div><output id="importError" class="error" role="alert"></output></section>
+<section class="voice"><h2>旁白声音</h2><small id="chosen-voice" hidden></small><label>声音指导<textarea id="voice" rows="4">清晰温和的科普旁白，发音准确，语气自然。保持音色稳定，句首直接开口。</textarea></label>
+<label>模型<select id="model" disabled></select></label><small>语言和术语读音取自台本。较长的句子会保留音高加速，较短的句子在末尾补静音。</small></section>
+</div>
+<section class="render"><div class="sectionhead"><h2 id="episode">生成进度</h2><span id="summary"></span></div>
+<output id="message" role="status" aria-live="polite">等待导入台本</output>
+<progress id="progress" max="1" value="0" hidden></progress>
+<div id="exports" hidden><audio id="track" controls preload="metadata"></audio><div class="links"><a id="wav" download="narration.wav">下载整轨 WAV</a><a id="zip" download="materials.zip">下载 Remotion 素材包</a></div></div>
+</section>
+<section id="timeline" hidden><h2>逐句时间轴</h2><p class="caption">起止时间以整片为基准。点击已完成的行可试听单句。</p>
+<audio id="clip" controls hidden></audio>
+<div class="tablewrap"><table><thead><tr><th>台词</th><th>起止时间</th><th>帧数</th><th>试听</th></tr></thead><tbody id="rows"></tbody></table></div>
+</section>
+</main></body></html>

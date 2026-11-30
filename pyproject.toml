@@ -1,0 +1,14 @@
+[project]
+name = "nanase-voicelab"
+version = "0.1.0"
+description = "Local Qwen3-TTS VoiceDesign workstation for Apple Silicon"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "mlx-audio[server]==0.6.8",
+    "soundfile>=0.13",
+    "python-dotenv>=1",
+]
+
+[tool.uv]
+environments = ["sys_platform == 'darwin' and platform_machine == 'arm64'"]
+package = false
