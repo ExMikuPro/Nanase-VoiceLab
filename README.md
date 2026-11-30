@@ -135,6 +135,15 @@ RTF 按耗时除以音频时长计算，低于 1 表示生成快于播放。表�
 
 当前 8-bit 的 A–F 验收均通过。运行时 Transformers 会打印 Qwen3-TTS 配置类型提示，随后 tokenizer、模型和推理均成功。5-bit 已固定版本并建立校验清单，此次没有下载或对它执行推理。
 
+### 首次提交后的复验
+
+2026 年 12 月 1 日在 Apple M4 Pro 上复验提交 `30e8a79`，使用默认 8-bit 模型。
+
+| 验收项 | 实测结果 |
+|---|---|
+| 直接生成 | 日语 3.04 秒，中文 1.92 秒。两份 WAV 均为 24 kHz、单声道、16-bit PCM，通过非静音检查。日语样本经 macOS `afplay` 播放完成。 |
+| Chrome 端到端 | Chrome 158.0.8127.89 分别在已有试音历史的工作站和从该提交独立启动的空历史实例上通过。每次均生成两份候选，播放其中一份至结束，下载的 WAV 与服务端文件的 SHA-256 一致。刷新后两条新记录仍在，页面脚本错误为零。 |
+
 ## 许可证与使用范围
 
 Qwen 原始模型及上述 MLX 量化模型卡标注 Apache-2.0，MLX-Audio 使用 MIT。两者允许商业使用。再分发模型或其修改版时，按 Apache-2.0 附带许可证、保留适用声明与 NOTICE，并标明修改；分发 MLX-Audio 副本或实质部分时保留其版权和 MIT 许可声明。[Qwen3-TTS](https://github.com/QwenLM/Qwen3-TTS) · [Apache-2.0 正文](https://www.apache.org/licenses/LICENSE-2.0) · [MLX-Audio MIT 正文](https://github.com/Neywa-Labs/mlx-audio/blob/main/LICENSE)
