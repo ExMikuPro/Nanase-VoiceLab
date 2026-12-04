@@ -1,8 +1,32 @@
-# Nanase VoiceLab
+<div align="center">
+  <img src="electron/build/icon.png" alt="Nanase VoiceLab" width="96" height="96" />
+  <h1>Nanase VoiceLab</h1>
+  <p>面向 Apple Silicon（MLX）与 NVIDIA CUDA 的本地语音工作站，集成 Qwen3-TTS 与 Breeze-TTS-2。</p>
+  <p>
+    <code>Python 3.12</code> ·
+    <code>macOS arm64 / Windows x64 / Linux x64</code> ·
+    <code>MLX-Audio / PyTorch CUDA</code> ·
+    <a href="#许可证与使用范围">GPLv3</a>
+  </p>
+  <p>
+    <a href="#快速开始">快速开始</a> ·
+    <a href="#工作站功能">功能概览</a> ·
+    <a href="#mcp-server-接入指南">MCP 接入</a> ·
+    <a href="#模型与缓存">模型与缓存</a> ·
+    <a href="#pythonhttp-与命令行脚本">API 与 CLI</a> ·
+    <a href="#项目结构与开发">开发文档</a>
+  </p>
+</div>
 
-本地语音工作站，使用 Qwen3-TTS 与 Breeze-TTS-2 提供自由试音、参考音频声音克隆、多角色配音和视频台本配音。Apple Silicon 使用 MLX-Audio，Windows x64 和 Linux x86-64 使用 PyTorch CUDA。
+Nanase VoiceLab 提供从音色设计、参考音频克隆到多角色配音与视频时间轴对齐的完整本地工作流：
 
-## 快速启动
+* **自由试音（VoiceDesign）**：通过自然语言描述音色、情绪与语速，生成日语、中文和英语语音并归组对比候选。
+* **声音克隆（Base）**：导入 3–15 秒参考音频与逐字稿，自动规范化为 24 kHz 单声道 WAV 后克隆目标音色。
+* **多角色配音项目**：支持先试音确认声线版本、再由 Breeze-TTS-2 批量合成正式台词，并附带项目文件库管理。
+* **视频台本配音（`/journey`）**：按 30 fps 帧清单对齐旁白时间轴，支持长句保音高变速与 Remotion 素材导出。
+* **MCP Server 与兼容 API**：内置 `stdio` MCP 服务与 `/v1/audio/speech` HTTP 端点，单进程常驻模型，支持一键卸载释放内存。
+
+## 快速开始
 
 ### macOS（Apple Silicon · MLX）
 
@@ -222,8 +246,9 @@ tests/          单元测试与 Playwright 浏览器端到端验收
 
 ## 许可证与使用范围
 
-* Qwen 原始模型及上述 MLX 量化模型卡标注 **Apache-2.0**，MLX-Audio 与页面使用的 Fluent UI System Icons（见 [app/static/fluent-icons.LICENSE](app/static/fluent-icons.LICENSE)）均采用 **MIT** 协议，允许商业使用。[Qwen3-TTS](https://github.com/QwenLM/Qwen3-TTS) · [Apache-2.0 正文](https://www.apache.org/licenses/LICENSE-2.0) · [MLX-Audio MIT 正文](https://github.com/Neywa-Labs/mlx-audio/blob/main/LICENSE) · [MLX-Audio](https://github.com/Neywa-Labs/mlx-audio)
-* 商业发布时请单独核实台词、角色以及涉及的第三方声音权利；使用真人录音进行声音克隆须获得对应授权。
+* **本项目代码**：采用 **GNU GPLv3（GPL-3.0）** 开源协议发布，全文见 [LICENSE](LICENSE)。
+* **上游模型与第三方组件**：Qwen 原始模型及上述 MLX 量化模型卡标注 **Apache-2.0**，MLX-Audio 与页面使用的 Fluent UI System Icons（见 [app/static/fluent-icons.LICENSE](app/static/fluent-icons.LICENSE)）均采用 **MIT** 协议。[Qwen3-TTS](https://github.com/QwenLM/Qwen3-TTS) · [Apache-2.0 正文](https://www.apache.org/licenses/LICENSE-2.0) · [MLX-Audio MIT 正文](https://github.com/Neywa-Labs/mlx-audio/blob/main/LICENSE) · [MLX-Audio](https://github.com/Neywa-Labs/mlx-audio)
+* **声音权利说明**：分发或公开使用时请遵守 GPLv3 协议条款，并单独核实台词、角色及第三方声音权利；使用真人录音进行声音克隆须获得对应授权。
 
 ## 附录：本机验收报告（2026 年 12 月 1 日）
 
