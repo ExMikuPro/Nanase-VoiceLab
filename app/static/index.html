@@ -5,30 +5,257 @@
 <link rel="icon" href="data:,">
 <meta name="color-scheme" content="light">
 <title>Nanase VoiceLab · 音色工作站</title>
-<link rel="stylesheet" href="/assets/studio.css">
-<script defer src="/assets/studio.js"></script>
+<link rel="stylesheet" href="/assets/studio.css?v=brand-alignment">
+<script defer src="/assets/studio.js?v=role-templates"></script>
+<script defer src="/assets/batch-playback.js?v=project-appearance"></script>
+<script defer src="/assets/project-library.js?v=project-appearance"></script>
+<script defer src="/assets/studio-projects.js?v=role-templates"></script>
 </head>
 <body>
-<header><div class="brand"><i aria-hidden="true">∿</i>Nanase <b>VoiceLab</b></div><nav class="studio-links"><a href="/journey#auditions">中文女声试音</a><a href="/journey">视频台本配音</a></nav></header>
-<main>
-<div class="mast"><h1>角色试音室</h1><span>Qwen3-TTS<span class="slash"> / </span>VoiceDesign</span></div>
-<form id="studio">
+<!-- Fluent UI System Icons @fluentui/svg-icons 1.1.347, Microsoft, MIT. See fluent-icons.LICENSE. -->
+<svg class="icon-symbols" width="0" height="0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<symbol id="icon-panel-left" viewBox="0 0 20 20"><path d="M15 4a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3zM8.5 15H15a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2H8.5zM5 5a2 2 0 0 0-2 2v6c0 1.1.9 2 2 2h2.5V5z"/></symbol>
+<symbol id="icon-folder" viewBox="0 0 20 20"><path d="M4.5 3A2.5 2.5 0 0 0 2 5.5v9A2.5 2.5 0 0 0 4.5 17h11a2.5 2.5 0 0 0 2.5-2.5v-7A2.5 2.5 0 0 0 15.5 5H9.7L8.23 3.51A1.8 1.8 0 0 0 6.98 3zM3 5.5C3 4.67 3.67 4 4.5 4h2.48q.32 0 .53.22L8.8 5.5 7.44 6.85a.5.5 0 0 1-.35.15H3zM3 8h4.09c.4 0 .78-.16 1.06-.44L9.7 6h5.79c.83 0 1.5.67 1.5 1.5v7c0 .83-.67 1.5-1.5 1.5h-11A1.5 1.5 0 0 1 3 14.5z"/></symbol>
+<symbol id="icon-folder-add" viewBox="0 0 20 20"><path d="M4.5 3A2.5 2.5 0 0 0 2 5.5v9A2.5 2.5 0 0 0 4.5 17h5.1q-.24-.48-.4-1H4.5A1.5 1.5 0 0 1 3 14.5V8h4.09c.4 0 .78-.16 1.06-.44L9.7 6h5.79c.83 0 1.5.67 1.5 1.5v2.1q.54.27 1 .66V7.5A2.5 2.5 0 0 0 15.5 5H9.7L8.23 3.51A1.8 1.8 0 0 0 6.98 3zM3 5.5C3 4.67 3.67 4 4.5 4h2.48q.32 0 .53.22L8.8 5.5 7.44 6.85a.5.5 0 0 1-.35.15H3zm16 9a4.5 4.5 0 1 1-9 0 4.5 4.5 0 0 1 9 0m-4-2a.5.5 0 0 0-1 0V14h-1.5a.5.5 0 0 0 0 1H14v1.5a.5.5 0 0 0 1 0V15h1.5a.5.5 0 0 0 0-1H15z"/></symbol>
+<symbol id="icon-mic" viewBox="0 0 20 20"><path d="M10 13a3 3 0 0 0 3-3V5a3 3 0 1 0-6 0v5a3 3 0 0 0 3 3m0-1a2 2 0 0 1-2-2V5a2 2 0 1 1 4 0v5a2 2 0 0 1-2 2M5 9.5c.28 0 .5.22.5.5a4.5 4.5 0 1 0 9 0 .5.5 0 0 1 1 0 5.5 5.5 0 0 1-5 5.48v2.02a.5.5 0 0 1-1 0v-2.02a5.5 5.5 0 0 1-5-5.48c0-.28.22-.5.5-.5"/></symbol>
+<symbol id="icon-chat" viewBox="0 0 20 20"><path d="M10 2a8 8 0 1 1-3.61 15.14l-.12-.07-3.65.92a.5.5 0 0 1-.62-.45v-.08l.01-.08.92-3.64-.07-.12a8 8 0 0 1-.83-2.9l-.02-.37L2 10a8 8 0 0 1 8-8m0 1a7 7 0 0 0-6.1 10.42.5.5 0 0 1 .06.28l-.02.1-.75 3.01 3.02-.75.19-.01.09.02.09.04A7 7 0 1 0 10 3m.5 8a.5.5 0 0 1 .09 1H7.5a.5.5 0 0 1-.09-1h3.09m2-3a.5.5 0 0 1 .09 1H7.5a.5.5 0 0 1-.09-1h5.09"/></symbol>
+<symbol id="icon-filmstrip" viewBox="0 0 20 20"><path d="M2 6.5A2.5 2.5 0 0 1 4.5 4h11A2.5 2.5 0 0 1 18 6.5v7a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 2 13.5zM4.5 5C3.67 5 3 5.67 3 6.5v7c0 .83.67 1.5 1.5 1.5h11c.83 0 1.5-.67 1.5-1.5v-7c0-.83-.67-1.5-1.5-1.5zM15 6.5a.5.5 0 0 1 1 0v1a.5.5 0 0 1-1 0zm.5 5.5a.5.5 0 0 0-.5.5v1a.5.5 0 0 0 1 0v-1a.5.5 0 0 0-.5-.5M15 9.5a.5.5 0 0 1 1 0v1a.5.5 0 0 1-1 0zM4.5 6a.5.5 0 0 0-.5.5v1a.5.5 0 0 0 1 0v-1a.5.5 0 0 0-.5-.5M4 12.5a.5.5 0 0 1 1 0v1a.5.5 0 0 1-1 0zM4.5 9a.5.5 0 0 0-.5.5v1a.5.5 0 0 0 1 0v-1a.5.5 0 0 0-.5-.5"/></symbol>
+<symbol id="icon-book-open" viewBox="0 0 20 20"><path d="M10 16c-.46.6-1.18 1-2 1H3.5A1.5 1.5 0 0 1 2 15.5v-11C2 3.67 2.67 3 3.5 3H8c.82 0 1.54.4 2 1 .46-.6 1.18-1 2-1h4.5c.83 0 1.5.67 1.5 1.5v11c0 .83-.67 1.5-1.5 1.5H12a2.5 2.5 0 0 1-2-1M3 4.5v11c0 .28.22.5.5.5H8c.83 0 1.5-.67 1.5-1.5v-9C9.5 4.67 8.83 4 8 4H3.5a.5.5 0 0 0-.5.5m7.5 10c0 .83.67 1.5 1.5 1.5h4.5a.5.5 0 0 0 .5-.5v-11a.5.5 0 0 0-.5-.5H12c-.83 0-1.5.67-1.5 1.5z"/></symbol>
+<symbol id="icon-headphones" viewBox="0 0 20 20"><path d="M3 10a7 7 0 0 1 14 0v1h-3.5a.5.5 0 0 0-.5.5v6c0 .28.22.5.5.5H16a2 2 0 0 0 2-2v-6a8 8 0 1 0-16 0v6c0 1.1.9 2 2 2h2.5a.5.5 0 0 0 .5-.5v-6a.5.5 0 0 0-.5-.5H3zm0 2h3v5H4a1 1 0 0 1-1-1zm14 0v4a1 1 0 0 1-1 1h-2v-5z"/></symbol>
+<symbol id="icon-music-note-2" viewBox="0 0 20 20"><path d="M14.7 2.23a1 1 0 0 1 1.3.95V13.5a2.5 2.5 0 1 1-1-2V6.18L8 8.37v7.13a2.5 2.5 0 1 1-1-2V5.37a1 1 0 0 1 .7-.96zM8 7.32l7-2.19V3.18L8 5.37zM5.5 14a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3m6.5-.5a1.5 1.5 0 1 0 3 0 1.5 1.5 0 0 0-3 0"/></symbol>
+<symbol id="icon-sparkle" viewBox="0 0 20 20"><path d="M7.4 12.8a1.04 1.04 0 0 0 1.59-.51l.45-1.37a2.3 2.3 0 0 1 1.47-1.48l1.4-.45A1.04 1.04 0 0 0 12.25 7l-1.37-.45A2.3 2.3 0 0 1 9.4 5.08L8.95 3.7a1 1 0 0 0-.82-.68 1.04 1.04 0 0 0-1.15.7l-.46 1.4a2.3 2.3 0 0 1-1.44 1.45L3.7 7a1.04 1.04 0 0 0 .02 1.97l1.37.45a2.3 2.3 0 0 1 1.48 1.48l.46 1.4q.1.3.38.5m.08-7.4.53-1.38.44 1.37a3.3 3.3 0 0 0 2.12 2.12l1.4.53-1.38.45a3.3 3.3 0 0 0-2.11 2.11l-.53 1.38-.45-1.38a3.3 3.3 0 0 0-2.1-2.12L4 7.96 5.4 7.5a3.4 3.4 0 0 0 2.08-2.12m6.06 11.45a.8.8 0 0 0 1.22-.4l.25-.76a1.1 1.1 0 0 1 .68-.68l.77-.25a.8.8 0 0 0-.02-1.52l-.77-.25a1.1 1.1 0 0 1-.68-.68l-.25-.77a.8.8 0 0 0-1.52.01l-.24.76a1.1 1.1 0 0 1-.67.68l-.77.25a.8.8 0 0 0 0 1.52l.77.25a1.1 1.1 0 0 1 .68.68l.25.77q.09.25.3.4m-.92-2.8-.18-.05.19-.06a2.1 2.1 0 0 0 1.3-1.32l.06-.18.05.18a2 2 0 0 0 1.32 1.32l.2.06-.18.06a2 2 0 0 0-1.32 1.32l-.06.18-.06-.18a2 2 0 0 0-1.32-1.32"/></symbol>
+<symbol id="icon-more-horizontal" viewBox="0 0 20 20"><path d="M6.25 10a1.25 1.25 0 1 1-2.5 0 1.25 1.25 0 0 1 2.5 0m5 0a1.25 1.25 0 1 1-2.5 0 1.25 1.25 0 0 1 2.5 0M15 11.25a1.25 1.25 0 1 0 0-2.5 1.25 1.25 0 0 0 0 2.5"/></symbol>
+<symbol id="icon-document" viewBox="0 0 16 16"><path d="M5 1a2 2 0 0 0-2 2v10c0 1.1.9 2 2 2h6a2 2 0 0 0 2-2V5.41c0-.4-.16-.78-.44-1.06L9.65 1.44A1.5 1.5 0 0 0 8.59 1zM4 3a1 1 0 0 1 1-1h3v2.5C8 5.33 8.67 6 9.5 6H12v7a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1zm7.8 2H9.5a.5.5 0 0 1-.5-.5V2.2z"/></symbol>
+<symbol id="icon-image" viewBox="0 0 16 16"><path d="M11.5 5.5a1 1 0 1 1-2 0 1 1 0 0 1 2 0M2 4.5A2.5 2.5 0 0 1 4.5 2h7A2.5 2.5 0 0 1 14 4.5v7a2.5 2.5 0 0 1-2.5 2.5h-7A2.5 2.5 0 0 1 2 11.5zM4.5 3C3.67 3 3 3.67 3 4.5v7q0 .35.15.65L6.8 8.49a1.7 1.7 0 0 1 2.4 0l3.65 3.66q.15-.3.15-.65v-7c0-.83-.67-1.5-1.5-1.5zm7.65 9.85L8.5 9.2a.7.7 0 0 0-1 0l-3.65 3.65q.3.15.65.15h7q.35 0 .65-.15"/></symbol>
+<symbol id="icon-play" viewBox="0 0 16 16"><path d="M5.75 3.06A.5.5 0 0 0 5 3.5v9c0 .38.41.62.75.44l8-4.5a.5.5 0 0 0 0-.88zM4 3.5a1.5 1.5 0 0 1 2.24-1.3l8 4.5a1.5 1.5 0 0 1 0 2.6l-8 4.5A1.5 1.5 0 0 1 4 12.5z"/></symbol>
+<symbol id="icon-pause" viewBox="0 0 16 16"><path d="M3.75 2C2.78 2 2 2.78 2 3.75v8.5c0 .97.78 1.75 1.75 1.75h1.5C6.22 14 7 13.22 7 12.25v-8.5C7 2.78 6.22 2 5.25 2zM3 3.75c0-.41.34-.75.75-.75h1.5c.41 0 .75.34.75.75v8.5c0 .41-.34.75-.75.75h-1.5a.75.75 0 0 1-.75-.75zM10.75 2C9.78 2 9 2.78 9 3.75v8.5c0 .97.78 1.75 1.75 1.75h1.5c.97 0 1.75-.78 1.75-1.75v-8.5C14 2.78 13.22 2 12.25 2zM10 3.75c0-.41.34-.75.75-.75h1.5c.41 0 .75.34.75.75v8.5c0 .41-.34.75-.75.75h-1.5a.75.75 0 0 1-.75-.75z"/></symbol>
+<symbol id="icon-arrow-download" viewBox="0 0 16 16"><path d="M3.5 13h9a.5.5 0 0 1 .09 1H3.5a.5.5 0 0 1-.09-1zh9zM7.91 1H8a.5.5 0 0 1 .5.41v8.89l2.68-2.69a.5.5 0 0 1 .64-.06l.07.06c.17.17.2.44.06.64l-.06.07-3.54 3.53a.5.5 0 0 1-.63.06l-.07-.06L4.1 8.32a.5.5 0 0 1 .64-.77l.07.06L7.5 10.3V1.5a.5.5 0 0 1 .41-.5H8z"/></symbol>
+<symbol id="icon-edit" viewBox="0 0 16 16"><path d="M14.24 1.76a2.6 2.6 0 0 0-3.71 0L2.66 9.64q-.57.57-.78 1.35l-.86 3.39a.5.5 0 0 0 .6.6l3.39-.86q.78-.21 1.35-.78l7.88-7.87a2.6 2.6 0 0 0 0-3.7m-3 .71a1.62 1.62 0 1 1 2.29 2.3l-.78.77-2.3-2.29zM9.75 3.96l2.3 2.29-6.4 6.39q-.37.37-.89.5l-2.57.67.66-2.57q.14-.52.51-.9z"/></symbol>
+<symbol id="icon-delete" viewBox="0 0 16 16"><path d="M7 3h2a1 1 0 0 0-2 0M6 3a2 2 0 1 1 4 0h4a.5.5 0 0 1 0 1h-.56l-1.2 8.84A2.5 2.5 0 0 1 9.74 15h-3.5a2.5 2.5 0 0 1-2.48-2.16L2.57 4H2a.5.5 0 0 1 0-1zm1 3.5a.5.5 0 0 0-1 0v5a.5.5 0 0 0 1 0zM9.5 6c.28 0 .5.22.5.5v5a.5.5 0 0 1-1 0v-5c0-.28.22-.5.5-.5m-4.74 6.7c.1.75.74 1.3 1.49 1.3h3.5a1.5 1.5 0 0 0 1.5-1.3L12.42 4H3.57z"/></symbol>
+<symbol id="icon-eye" viewBox="0 0 16 16"><path d="M2.98 8.62a.5.5 0 0 1-.6.36c-.44-.11-.36-.6-.36-.6l.01-.07.05-.14q.06-.2.2-.5c.18-.4.47-.95.92-1.49C4.1 5.08 5.6 4 8 4s3.9 1.09 4.8 2.18a7 7 0 0 1 1.18 2.17v.02a.5.5 0 0 1-.96.26L13 8.6a3 3 0 0 0-.2-.52 6 6 0 0 0-.78-1.26A5 5 0 0 0 8 5c-2.04 0-3.29.91-4.03 1.82A6 6 0 0 0 3 8.6zM8 7a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5M6.5 9.5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0"/></symbol>
+</svg>
+<header>
+<div class="studio-heading"><button type="button" id="toggle-projects" class="secondary" aria-controls="projects-sidebar" aria-expanded="true" aria-label="收起配音项目侧栏" title="收起配音项目侧栏"><svg class="ui-icon" fill="currentColor" aria-hidden="true" focusable="false"><use href="#icon-panel-left"/></svg></button><div class="brand"><i aria-hidden="true">∿</i>Nanase <b>VoiceLab</b></div></div>
+</header>
+<div class="workspace">
+<aside id="projects-sidebar" class="projects" aria-labelledby="projects-heading">
+<button type="button" class="project-link" id="free-studio" aria-current="page"><svg class="ui-icon" fill="currentColor" aria-hidden="true" focusable="false"><use href="#icon-mic"/></svg><span>自由试音</span></button>
+<button type="button" class="project-link" id="voice-clone"><svg class="ui-icon" fill="currentColor" aria-hidden="true" focusable="false"><use href="#icon-headphones"/></svg><span>声音克隆</span></button>
+<button type="button" class="project-link" id="video-dubbing"><svg class="ui-icon" fill="currentColor" aria-hidden="true" focusable="false"><use href="#icon-filmstrip"/></svg><span>视频台本配音</span></button>
+<h2 id="projects-heading">配音项目</h2>
+<button type="button" class="project-link" id="new-project" aria-haspopup="dialog" aria-controls="project-operation" disabled><svg class="ui-icon" fill="currentColor" aria-hidden="true" focusable="false"><use href="#icon-folder-add"/></svg><span>新建项目</span></button>
+<nav id="project-list" aria-label="项目列表"></nav>
+<output id="project-status" role="status"></output>
+</aside>
+<main class="workspace-content">
+<div class="mast"><h1 id="workspace-title" tabindex="-1">角色试音室</h1><span id="workspace-engine">Qwen3-TTS / VoiceDesign</span></div>
+<nav id="project-views" class="project-views" aria-label="项目视图" hidden>
+<button type="button" id="show-project-studio" aria-pressed="true">配音</button>
+<button type="button" id="show-project-library" aria-pressed="false">文件库</button>
+</nav>
+<div id="studio-view">
+<div class="studio-settings">
+<details id="project-voices" class="studio-setting" hidden>
+<summary><span class="voice-summary"><span class="voice-summary-title">已确认的角色声线 <span id="project-voice-count" class="voice-count"></span></span><span id="project-voice-badges" class="voice-badges"></span></span></summary>
+<div class="studio-setting-body"><p id="project-voices-empty" hidden>确认试音后，角色声线会显示在这里。</p><div id="project-voice-list"></div></div>
+</details>
+<details id="project-templates" class="studio-setting" hidden>
+<summary>角色模板 <span id="project-template-count" class="voice-count"></span></summary>
+<div id="project-template-list" class="studio-setting-body"></div>
+</details>
+<details id="json-help" class="studio-setting" hidden>
+<summary>JSON 格式与示例</summary>
+<div class="studio-setting-body">
+<div id="free-json-help">
+<p><code>lines</code> 是台词数组，至少填一条。系统按数组顺序生成，每条保存一份 WAV。</p>
+<ul>
+<li><code>name</code> 是角色名。同名角色自动复用同一个随机种子。</li>
+<li><code>text</code> 是要朗读的台词。</li>
+<li><code>instruct</code> 是这条台词的声音指导，可以描述音色、情绪、音高、语速和发音。</li>
+<li><code>duration_seconds</code> 是单条 WAV 的目标时长，可省略。填写 0.1 到 300 之间的数字（秒），可用小数。语音偏长时保留音高加速，偏短时在末尾补静音。</li>
+</ul>
+<p><code>name</code>、<code>text</code> 和 <code>instruct</code> 都是必填的非空字符串。同一角色可保留相同的音色描述，再调整情绪和语速。</p>
+<details class="json-example"><summary>查看 JSON 示例</summary>
+<pre><code>{
+  "lines": [
+    {
+      "name": "小夏",
+      "text": "你好，今天我们来聊聊声音。",
+      "instruct": "清亮温和的女声，轻快地打招呼。",
+      "duration_seconds": 3.25
+    },
+    {
+      "name": "小夏",
+      "text": "别着急，我们慢慢来。",
+      "instruct": "清亮温和的女声，放慢语速，轻声安慰。"
+    }
+  ]
+}</code></pre>
+</details>
+<p>整批使用页面选定的语言和模型。使用中文示例时，请把语言选为 <code>Chinese</code>。</p>
+</div>
+<div id="project-help" hidden>
+<div class="project-actions"><button type="button" class="secondary" id="copy-writer-prompt">复制 JSON 结构提示词</button><button type="button" class="secondary" id="load-project-example">载入小夏与小柚示例</button></div>
+<p>让编剧 AI 从剧本里提取角色，按下方格式输出。你可以先只填 <code>auditions</code>，试听并确认声线，再多次提交 <code>lines</code> 复用本项目的样本。</p>
+<ul>
+<li><code>title</code> 是可选的配音组标题。</li>
+<li><code>auditions</code> 是试音列表。每个角色写一条 <code>name</code>、试音词 <code>text</code> 和基础声线 <code>instruct</code>。</li>
+<li><code>lines</code> 是正式台词。<code>name</code> 对应本项目的角色，<code>instruct</code> 指定这一句的情绪、语速和语气。可用 <code>duration_seconds</code> 指定 0.1 到 300 秒。</li>
+</ul>
+<p>新试音需要确认后才用于正式台词。修改某个角色时，在下一批 JSON 里只填写该角色的新试音即可。</p>
+<p>项目正式配音用 Breeze TTS 2 复用已确认声线，并应用逐句声音指导，支持中文和英文。日语台词可在「自由试音」中生成。</p>
+</div>
+</div>
+</details>
+</div>
+<form id="studio" aria-labelledby="script-title">
 <section class="script">
-<div class="sectionhead"><h2>配音台本</h2><label>角色模板<select id="character"></select></label></div>
+<div class="sectionhead"><h2 id="script-title">配音台本</h2><div class="profile-controls"><label>角色模板<select id="character"></select></label><div id="profile-actions" hidden><button type="button" id="profile-reset" class="secondary">恢复默认</button><button type="button" id="profile-save" class="secondary">存为角色模板</button></div></div></div>
+<fieldset id="input-mode" class="input-mode"><legend>输入方式</legend>
+<label><input type="radio" name="input-mode" value="form" checked>表单输入</label>
+<label><input type="radio" id="use-json" name="input-mode" value="json">JSON 输入</label>
+</fieldset>
+<div id="clone-input" class="studio-input" hidden>
+<div class="clone-grid">
+<div class="clone-audio-box">
+<label>参考音频</label>
+<div id="clone-drop" class="clone-drop" tabindex="0">
+<b id="clone-file-name">将参考音频拖到这里</b>
+<p>支持 WAV / MP3 / M4A 等格式，建议 3～15 秒清晰人声。</p>
+<label class="clone-pick secondary" for="clone-file">选择音频文件<input id="clone-file" type="file" accept="audio/*,.wav,.mp3,.m4a,.ogg,.flac,.aac,.webm"></label>
+</div>
+<audio id="clone-preview" controls preload="metadata" hidden></audio>
+</div>
+<div class="clone-text-box">
+<label for="clone-ref-text">参考音频台词</label>
+<textarea id="clone-ref-text" rows="5" placeholder="输入参考音频读出的台词，或将 .txt / .md / .srt 文本拖入此处"></textarea>
+</div>
+</div>
+</div>
+<div id="form-input" class="studio-input">
 <label for="line">台词</label>
-<textarea id="line" class="line" rows="5" lang="ja" required></textarea>
-<div class="pair"><label>语言<select id="language"></select></label><label>候选数量<select id="count"><option>1</option><option>2</option><option>3</option><option>4</option></select></label></div>
-<div class="action"><button type="submit" id="generate">生成语音</button><output id="status" role="status"></output></div>
-</section>
-<section class="direction">
-<h2>声音指导</h2>
+<textarea id="line" class="line" rows="4" lang="ja" required></textarea>
+</div>
+<div id="json-input" class="studio-input" hidden>
+<label for="voice-json">台词与声音指导 JSON</label>
+<textarea id="voice-json" rows="8" spellcheck="false" autocapitalize="off"></textarea>
+</div>
+<details id="form-direction" class="composer-disclosure">
+<summary id="voice-direction-title">声音指导</summary>
+<div class="direction-fields">
+<div class="direction-adjustments">
+<div class="direction-control">
+<label>情绪<input id="emotion" list="emotions"></label><datalist id="emotions"></datalist>
+<div id="emotion-options" class="direction-chips" role="group" aria-label="情绪预设"></div>
+</div>
+<div class="direction-control">
+<label>语速描述<input id="pace"></label>
+<div id="pace-options" class="direction-chips" role="group" aria-label="语速预设">
+<button type="button" data-value="放慢语速" aria-pressed="false">慢速</button>
+<button type="button" data-value="自然语速" aria-pressed="false">自然</button>
+<button type="button" data-value="加快语速" aria-pressed="false">快速</button>
+</div>
+</div>
+<div id="voice-textures" class="direction-chips" role="group" aria-label="声学质感">
+<button type="button" data-value="贴近耳语" aria-pressed="false">贴近耳语</button>
+<button type="button" data-value="带点笑意" aria-pressed="false">带点笑意</button>
+<button type="button" data-value="句尾上扬" aria-pressed="false">句尾上扬</button>
+</div>
+</div>
+<details id="voice-base" class="direction-base">
+<summary>基础音色、音高和发音</summary>
+<div class="direction-base-fields">
 <label>音色描述<textarea id="description" required rows="3"></textarea></label>
-<div class="pair"><label>情绪<input id="emotion" list="emotions"><datalist id="emotions"></datalist></label><label>音高倾向<input id="pitch"></label></div>
-<div class="pair"><label>语速描述<input id="pace"></label><label>发音风格<input id="pronunciation"></label></div>
-<label>模型<select id="model"></select></label>
-</section></form>
-<section class="library"><div class="sectionhead"><h2>试音记录</h2><button class="secondary" id="unload" type="button">卸载模型</button></div>
-<p id="empty">生成后可在这里试听、比较和下载 WAV。</p><div id="history"></div></section>
+<div class="pair"><label>音高倾向<input id="pitch"></label><label>发音风格<input id="pronunciation"></label></div>
+</div>
+</details>
+<details class="direction-base"><summary>最终声音指导</summary><p id="instruct-preview"></p></details>
+</div>
+</details>
+</section>
+<div class="composer-footer">
+<div class="composer-options">
+<label class="composer-option">语言<select id="language"></select></label>
+<label class="composer-option">模型<select id="model"></select></label>
+<label class="composer-option" id="candidate-count">候选数量<select id="count"><option>1</option><option>2</option><option>3</option><option>4</option></select></label>
+</div>
+<button type="submit" id="generate">生成语音</button>
+<output id="status" role="status"></output>
+</div>
+</form>
+<section id="pending-review" class="library" hidden><h2>待确认试音</h2><div id="pending-review-list"></div></section>
+<section class="library studio-history" aria-labelledby="library-title"><div class="sectionhead"><h2 id="library-title">试音记录</h2><div class="library-actions"><div id="batch-sort" role="group" aria-label="配音组排序" hidden><button type="button" class="secondary" id="sort-oldest" aria-pressed="false">正序</button><button type="button" class="secondary" id="sort-newest" aria-pressed="true">倒序</button></div><button class="secondary" id="manage-takes" type="button" aria-pressed="false" hidden>批量管理</button><button class="secondary" id="unload" type="button">卸载模型</button></div></div>
+<div id="history-entries"><p id="empty">生成后可在这里试听、比较和下载 WAV。</p><div id="history"></div></div><div id="take-file-slot"></div></section>
+</div>
+<div id="project-file-slot">
+<section id="project-file-library" class="file-library" aria-labelledby="file-library-title" hidden>
+<aside class="file-folders" aria-label="文件夹">
+<div id="file-folders"></div><button type="button" class="secondary" id="file-new-folder">新建文件夹</button>
+</aside>
+<div class="file-library-main">
+<div class="sectionhead file-library-head"><h2 id="file-library-title">文件库</h2><button type="button" id="file-upload">上传文件</button><input id="file-upload-input" type="file" multiple hidden></div>
+<div class="file-filters"><input type="search" id="file-search" placeholder="搜索文件" aria-label="搜索文件"><div id="file-kinds" role="group" aria-label="文件类型"><button type="button" data-kind="" aria-pressed="true">全部</button><button type="button" class="icon-label" data-kind="audio" aria-pressed="false"><svg class="ui-icon" fill="currentColor" aria-hidden="true" focusable="false"><use href="#icon-music-note-2"/></svg>音频</button><button type="button" class="icon-label" data-kind="text" aria-pressed="false"><svg class="ui-icon" fill="currentColor" aria-hidden="true" focusable="false"><use href="#icon-document"/></svg>文本</button><button type="button" class="icon-label" data-kind="image" aria-pressed="false"><svg class="ui-icon" fill="currentColor" aria-hidden="true" focusable="false"><use href="#icon-image"/></svg>图片</button><button type="button" class="icon-label" data-kind="file" aria-pressed="false"><svg class="ui-icon" fill="currentColor" aria-hidden="true" focusable="false"><use href="#icon-document"/></svg>其他</button></div></div>
+<div class="file-selection"><label><input id="file-select-all" type="checkbox">全选此列表</label><span id="file-count"></span>
+<div id="file-bulk-actions" hidden><button type="button" class="secondary" id="file-move">移动</button><button type="button" class="secondary icon-label" id="file-rename"><svg class="ui-icon" fill="currentColor" aria-hidden="true" focusable="false"><use href="#icon-edit"/></svg>重命名</button><button type="button" class="secondary icon-label operation-danger" id="file-delete"><svg class="ui-icon" fill="currentColor" aria-hidden="true" focusable="false"><use href="#icon-delete"/></svg>删除</button></div></div>
+<output id="file-status" role="status"></output>
+<div id="file-rows"></div><p id="file-empty" hidden>这里还没有文件。</p>
+</div>
+</section>
+</div>
+<div id="journey-view" hidden><iframe id="journey-frame" title="视频台本配音"></iframe></div>
 </main>
+</div>
+<div id="project-menu" class="project-menu" role="menu" aria-label="文件操作" hidden></div>
+<dialog id="project-operation" class="project-operation" aria-labelledby="operation-title">
+<form id="project-create" hidden>
+<h2 id="project-create-title">新建项目</h2>
+<fieldset id="project-appearance">
+<legend class="visually-hidden">项目外观</legend>
+<fieldset><legend>图标</legend><div id="project-icon-options" class="appearance-options"></div></fieldset>
+<fieldset><legend>配色</legend><div id="project-color-options" class="appearance-options"></div></fieldset>
+</fieldset>
+<label for="project-title">项目名称<input id="project-title" maxlength="100" required></label>
+<output id="project-create-error" role="status"></output>
+<div class="project-actions"><button type="button" class="secondary" id="project-create-cancel">取消</button><button type="submit" id="project-create-submit">创建项目</button></div>
+</form>
+<form id="operation-form" hidden>
+<h2 id="operation-title"></h2>
+<p id="operation-description" hidden></p>
+<label id="operation-name-label" for="operation-name">名称<input id="operation-name" maxlength="100"></label>
+<output id="operation-error" role="status"></output>
+<div class="project-actions"><button type="button" class="secondary" id="operation-cancel">取消</button><button type="submit" id="operation-submit">保存</button></div>
+</form>
+</dialog>
+<dialog id="role-template-dialog" class="project-operation" aria-labelledby="role-template-title">
+<form id="role-template-form">
+<h2 id="role-template-title">存为角色模板</h2>
+<label for="role-template-name">模板名称<input id="role-template-name" maxlength="100" required autofocus></label>
+<label>保存位置<select id="role-template-scope"><option value="global">全局模板</option><option value="project">指定项目</option></select></label>
+<label id="role-template-project-label" hidden>配音项目<select id="role-template-project"></select></label>
+<output id="role-template-error" role="status"></output>
+<div class="project-actions"><button type="button" id="role-template-cancel" class="secondary">取消</button><button type="submit" id="role-template-submit">保存模板</button></div>
+</form>
+</dialog>
+<dialog id="voice-regenerate" class="project-operation" aria-labelledby="voice-regenerate-title">
+<form id="voice-regenerate-form">
+<h2 id="voice-regenerate-title"></h2>
+<fieldset id="voice-regenerate-options"><legend>选择当前 JSON 里的试音词或台词</legend></fieldset>
+<output id="voice-regenerate-error" role="status"></output>
+<div class="project-actions"><button type="button" class="secondary" id="voice-regenerate-cancel">取消</button><button type="submit" id="voice-regenerate-submit">生成试音</button></div>
+</form>
+</dialog>
+<dialog id="file-operation" class="project-operation" aria-labelledby="file-operation-title">
+<form id="file-operation-form">
+<h2 id="file-operation-title"></h2><p id="file-operation-description" hidden></p>
+<label id="file-operation-name-label" for="file-operation-name" hidden>名称<input id="file-operation-name" maxlength="160"></label>
+<fieldset id="file-operation-destination" hidden><legend>目标文件夹</legend></fieldset>
+<output id="file-operation-error" role="status"></output>
+<div class="project-actions"><button type="button" class="secondary" id="file-operation-cancel">取消</button><button type="submit" id="file-operation-submit">确定</button></div>
+</form>
+</dialog>
+<dialog id="file-preview" class="project-operation file-preview" aria-labelledby="file-preview-title">
+<div class="file-preview-content"><div class="sectionhead"><h2 id="file-preview-title"></h2><div class="file-preview-actions"><button type="button" class="secondary" id="file-preview-playback" hidden>播放</button><button type="button" class="secondary" id="file-preview-close">关闭</button></div></div><div id="file-preview-body"></div><output id="file-preview-status" class="error" role="status"></output></div>
+</dialog>
 <template id="card"><article><div class="takeinfo"><strong></strong><small></small><details><summary>查看声音指导</summary><p></p></details></div><audio controls preload="metadata"></audio><a download>下载 WAV</a></article></template>
+<template id="candidate-group"><details class="voice-group candidate-group"><summary><strong></strong> <span></span></summary><div class="candidate-takes"></div></details></template>
 </body></html>

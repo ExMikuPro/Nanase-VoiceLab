@@ -14,6 +14,7 @@ import soundfile as sf
 from mlx_audio.tts.utils import load_model
 
 from .config import DEFAULT, LANGUAGES, ROOT, prepare
+from .reference_models import BASE, DIALOGUE, model_path
 
 lock = RLock()
 _loaded = None
@@ -39,12 +40,19 @@ def get_model(key=DEFAULT):
     with lock:
         if _loaded is None or key != _key:
             try:
-                path = prepare(key)
+                path = model_path(key) if key in (BASE, DIALOGUE) else prepare(key)
                 unload_model()
                 started = perf_counter()
                 model = load_model(path)
-                if model.config.tts_model_type != "voice_design" or model.speech_tokenizer is None or model.tokenizer is None:
-                    raise ValueError("Incomplete VoiceDesign model or tokenizer")
+                if key == DIALOGUE:
+                    if model.model_type != "breeze" or model.audio_tokenizer is None or model.tokenizer is None:
+                        raise ValueError("Breeze 模型缺少文本或音频编码器")
+                else:
+                    expected = "base" if key == BASE else "voice_design"
+                    if model.config.tts_model_type != expected or model.speech_tokenizer is None or model.tokenizer is None:
+                        raise ValueError(f"Incomplete {expected} model or tokenizer")
+                if key == BASE and (model.speaker_encoder is None or not model.speech_tokenizer.has_encoder):
+                    raise ValueError("Base 模型缺少参考音色编码器")
                 _key, _loaded = key, model
                 log.info("Loaded %s in %.2fs %s", key, perf_counter() - started, memory())
             except Exception:

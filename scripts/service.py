@@ -5,6 +5,7 @@ import fcntl
 import json
 import logging
 import os
+import shutil
 import signal
 import socket
 import subprocess
@@ -14,7 +15,7 @@ from contextlib import ExitStack
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from app.config import API_PORT, DEFAULT, LOGS, MODELS, ROOT
+from app.config import API_PORT, DEFAULT, LOGS, MODELS, ROOT, USE_CUDA
 
 SCRIPT = Path(__file__).resolve()
 STATE = LOGS / "service.json"
@@ -49,8 +50,9 @@ def serve():
             ui = listen(port)
         stack.enter_context(ui)
         os.environ["VOICELAB_BOUND_UI_PORT"] = str(port)
-        os.environ["MLX_AUDIO_ALLOWED_ORIGINS"] = f"http://127.0.0.1:{port}"
-        os.environ["MLX_AUDIO_TTS_MAX_BATCH_SIZE"] = "1"
+        if not USE_CUDA:
+            os.environ["MLX_AUDIO_ALLOWED_ORIGINS"] = f"http://127.0.0.1:{port}"
+            os.environ["MLX_AUDIO_TTS_MAX_BATCH_SIZE"] = "1"
         logging.basicConfig(level=logging.INFO)
         from app.web import app
 
@@ -127,9 +129,13 @@ def manage(action):
                 else:
                     child.terminate()
                     raise RuntimeError("服务未就绪，请查看 logs/service.log")
-        print(f"Nanase VoiceLab  {state['ui']}\nMLX-Audio API   {state['api']}")
+        print(f"Nanase VoiceLab  {state['ui']}\n语音 API         {state['api']}")
         if os.getenv("VOICELAB_OPEN_BROWSER", "1") != "0":
-            subprocess.run(["open", state["ui"]], check=True)
+            if sys.platform == "darwin":
+                subprocess.run(["open", state["ui"]], check=True)
+            elif os.getenv("DISPLAY") or os.getenv("WAYLAND_DISPLAY"):
+                if browser := shutil.which("xdg-open"):
+                    subprocess.run([browser, state["ui"]], check=True)
 
 
 if __name__ == "__main__":

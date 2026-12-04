@@ -1,10 +1,71 @@
-.venv/
+# Local configuration
 .env
+.env.*
+!.env.example
+
+# Python environments, caches, and build artifacts
+/.venv/
+/venv/
 __pycache__/
-.DS_Store
-logs/
-outputs/
-*.safetensors
-*.npz
+*.py[cod]
 .cache/
 .ruff_cache/
+.pytest_cache/
+.mypy_cache/
+.coverage
+.coverage.*
+/htmlcov/
+/build/
+/dist/
+*.egg-info/
+
+# Runtime data and local voice-cloning inputs
+/logs/
+/outputs/
+/inputs/
+/references/
+
+# Audio files, including mixed-case extensions
+*.[wW][aA][vV]
+*.[wW][aA][vV][eE]
+*.[mM][pP][23]
+*.[mM]4[aAbBrR]
+*.[aA][aA][cC]
+*.[fF][lL][aA][cC]
+*.[oO][gG][gGaA]
+*.[oO][pP][uU][sS]
+*.[aA][iI][fF]
+*.[aA][iI][fF][cfCF]
+*.[aA][lL][aA][cC]
+*.[wW][mM][aA]
+*.[cC][aA][fF]
+*.[aA][mM][rR]
+*.[mM][iI][dD]
+*.[mM][iI][dD][iI]
+*.[aA][uU]
+*.[wW][eE][bB][aA]
+*.[wW][eE][bB][mM]
+*.[aA][uU][dD][iI][oO]
+
+# Voice data is local unless it is a bundled example.
+/characters/**
+!/characters/haruka/
+!/characters/haruka/voice_profile.json
+!/characters/shione/
+!/characters/shione/voice_profile.json
+!/characters/mandarin-auditions.json
+!/characters/natural-mandarin.json
+!/characters/sweet-girl/
+!/characters/sweet-girl/reference.txt
+
+# Downloaded model weights and arrays
+*.safetensors
+*.npz
+
+# OS and editor files
+.DS_Store
+._*
+/.idea/
+/.vscode/
+/electron/node_modules/
+/electron/dist/
