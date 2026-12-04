@@ -1,6 +1,6 @@
 {
   "name": "nanase-voicelab-desktop",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Nanase VoiceLab cross-platform Electron desktop shell",
   "main": "main.js",
   "desktopName": "com.miokobo.nanase-voicelab.desktop",
@@ -48,6 +48,10 @@
         "from": "../scripts",
         "to": "workspace/scripts",
         "filter": ["**/*", "!**/__pycache__/**", "!macos_app/**", "!**/.DS_Store"]
+      },
+      {
+        "from": "../LICENSE",
+        "to": "workspace/LICENSE"
       },
       {
         "from": "../models.json",
