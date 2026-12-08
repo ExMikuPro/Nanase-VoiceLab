@@ -2,6 +2,7 @@ const $ = id => document.getElementById(id);
 let buttons = [], timer, generation = 0, busy = false;
 let readingFiles = false;
 let clipButton;
+let submittedScript, timelineCues = [];
 const stagedFiles = new Map();
 const fileLabels = {script: "台本", manifest: "时长清单"};
 const storageKey = "voicelab-journey-job";
@@ -285,6 +286,9 @@ async function watch(key, token, focusResult = false) {
     }
   }
   $("rows").replaceChildren(rows);
+  timelineCues = plan.cues;
+  if (focusResult) submittedScript = stagedFiles.get("script");
+  updateCueSearch();
   async function poll(){
     if(token!==generation) return;
     try{
@@ -348,6 +352,51 @@ function updateImportControls() {
   }
 }
 
+function updateCueSearch() {
+  const search = $("cue-search");
+  const script = stagedFiles.get("script");
+  const showPreview = script && script !== submittedScript;
+  const cues = showPreview
+    ? script.data.scenes.flatMap(scene => Array.isArray(scene?.cues) ? scene.cues : [])
+    : timelineCues;
+  search.disabled = !cues.length;
+  const query = search.disabled ? "" : search.value.trim().toLowerCase();
+  const matches = text => typeof text === "string" && text.toLowerCase().includes(query);
+  const preview = $("cue-search-preview");
+  const items = document.createDocumentFragment();
+  let count = 0;
+  if (query && showPreview) {
+    for (const cue of cues) {
+      const readingMatches = matches(cue?.ttsText);
+      if (!matches(cue?.text) && !readingMatches) continue;
+      const item = document.createElement("li");
+      item.textContent = cue.text || cue.ttsText;
+      if (readingMatches && cue.text && cue.ttsText !== cue.text) {
+        const reading = document.createElement("small");
+        reading.textContent = "配音读法 · " + cue.ttsText;
+        item.append(reading);
+      }
+      items.append(item);
+      count++;
+    }
+  }
+  for (const [index, row] of [...$("rows").children].entries()) {
+    const cue = timelineCues[index];
+    row.hidden = Boolean(query && !showPreview && !matches(cue.text) && !matches(cue.ttsText));
+    if (query && !showPreview && !row.hidden) count++;
+  }
+  preview.hidden = !items.childElementCount;
+  preview.replaceChildren(items);
+  $("cue-search-results").hidden = !query;
+  $("cue-search-jump").hidden = Boolean(showPreview || !count);
+  $("cue-search-status").textContent = query ? (count ? "找到 " + count + " 句台词" : "未找到匹配的台词") : "";
+}
+
+$("cue-search").addEventListener("input", updateCueSearch);
+$("cue-search").addEventListener("keydown", event => {
+  if (event.key === "Enter" && !event.isComposing && event.keyCode !== 229) event.preventDefault();
+});
+
 function renderStagedFiles() {
   const list = $("import-files");
   list.replaceChildren();
@@ -372,6 +421,7 @@ function renderStagedFiles() {
     list.append(item);
   }
   updateImportControls();
+  updateCueSearch();
 }
 
 async function stageFiles(files) {

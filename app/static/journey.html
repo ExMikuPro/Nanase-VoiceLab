@@ -36,7 +36,15 @@
 </section>
 <div class="setup-actions">
 <output id="import-status" role="status">正在加载音色选项…</output>
+<div class="journey-actions">
+<input type="search" id="cue-search" placeholder="搜索台词" aria-label="搜索台词" aria-controls="cue-search-preview rows" autocomplete="off" disabled>
 <button type="submit" id="start-journey" disabled>开始配音</button>
+</div>
+<div id="cue-search-results" hidden>
+<output id="cue-search-status" role="status"></output>
+<a id="cue-search-jump" href="#timeline" hidden>查看时间轴结果</a>
+<ul id="cue-search-preview" aria-label="台本搜索结果" hidden></ul>
+</div>
 <output id="importError" class="error" role="alert"></output>
 </div>
 </form>
@@ -46,7 +54,7 @@
 <progress id="progress" aria-label="逐句生成进度" max="1" value="0" hidden></progress>
 <div id="exports" hidden><audio id="track" aria-label="试听整轨" controls preload="metadata"></audio><div class="links"><a id="wav" download="narration.wav">下载整轨 WAV</a><div class="package-download"><label for="package-format">素材音频格式</label><select id="package-format"><option value="wav">WAV（无损）</option><option value="mp3">MP3（较小）</option></select><a id="zip" download>下载 Remotion 素材包</a></div></div></div>
 </section>
-<section id="timeline" hidden><h2>逐句时间轴</h2><p class="caption">改读音会重配本句，改字幕只更新画面文字。按 Enter 或移开焦点保存，按 Esc 取消。</p>
+<section id="timeline" tabindex="-1" hidden><h2>逐句时间轴</h2><p class="caption">改读音会重配本句，改字幕只更新画面文字。按 Enter 或移开焦点保存，按 Esc 取消。</p>
 <audio id="clip" aria-label="试听单句" controls hidden></audio>
 <div class="tablewrap"><table role="table" aria-label="逐句时间轴"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">画面字幕</th><th scope="col" role="columnheader">配音读法</th><th scope="col" role="columnheader">起止时间</th><th scope="col" role="columnheader">帧数</th><th scope="col" role="columnheader">操作</th></tr></thead><tbody id="rows" role="rowgroup"></tbody></table></div>
 </section>

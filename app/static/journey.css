@@ -43,6 +43,12 @@
 #import-files li{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px;padding:6px 8px 6px 12px;border:1px solid var(--line);border-radius:8px;font-size:13px;overflow-wrap:anywhere}
 #import-files small{margin:0}
 .setup-actions{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px 12px;padding:12px clamp(16px,2.4vw,24px);border-top:1px solid var(--line)}
+.journey-actions{display:grid;grid-template-columns:minmax(0,220px) auto;align-items:center;gap:8px}
+#cue-search{min-width:0;margin:0;border-color:var(--line)}
+#cue-search-results{grid-column:1/-1}
+#cue-search-jump{margin-left:8px}
+#cue-search-preview{margin:8px 0 0;padding:8px 12px 8px 30px;max-height:180px;overflow:auto;overflow-wrap:anywhere;border:1px solid var(--line);border-radius:8px;font-size:14px;line-height:1.6}
+#cue-search-preview li+li{margin-top:6px}
 #import-status{color:var(--muted)}
 #importError{grid-column:1/-1;overflow-wrap:anywhere}
 #importError:empty{display:none}
@@ -92,6 +98,8 @@ html.embedded main{width:100%;margin:0;padding-bottom:36px}
 @media(max-width:780px){
   .desk{grid-template-columns:1fr}
   .voice{border:0;border-top:1px solid var(--line)}
+  .setup-actions{grid-template-columns:minmax(0,1fr)}
+  .journey-actions{grid-template-columns:minmax(0,1fr) auto}
   .candidates{grid-template-columns:1fr}
   .auditions>summary span{display:block;margin:4px 0 0 18px}
   .render .sectionhead{align-items:flex-start;flex-direction:column}
@@ -102,6 +110,7 @@ html.embedded main{width:100%;margin:0;padding-bottom:36px}
   .tablewrap thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
   .tablewrap tbody{display:grid;gap:10px}
   .tablewrap tr{display:grid;grid-template-columns:1fr auto auto;gap:10px 12px;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+  .tablewrap tr[hidden]{display:none}
   .tablewrap tr.playing{background:var(--active-bg)}
   .tablewrap td{display:block;padding:0;border:0;white-space:normal}
   .tablewrap td:nth-child(-n+2){grid-column:1/-1;width:auto;padding-bottom:10px;border-bottom:1px solid var(--line)}
