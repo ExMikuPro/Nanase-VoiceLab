@@ -1,6 +1,6 @@
 {
   "name": "nanase-voicelab-desktop",
-  "version": "0.1.2",
+  "version": "0.2.0",
   "description": "Nanase VoiceLab cross-platform Electron desktop shell",
   "main": "main.js",
   "desktopName": "com.miokobo.nanase-voicelab.desktop",
