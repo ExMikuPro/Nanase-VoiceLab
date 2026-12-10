@@ -1,8 +1,6 @@
 name: Desktop release
 
 on:
-  release:
-    types: [published]
   workflow_dispatch:
 
 permissions:
@@ -17,27 +15,18 @@ jobs:
       matrix:
         include:
           - platform: macos-arm64
-            runner: macos-15
+            runner: macos-26
             command: dist:mac
             files: |
               electron/dist/*.dmg
               electron/dist/*.zip
-          - platform: windows-x64
-            runner: windows-2025
-            command: dist:win
-            files: electron/dist/*.exe
-          - platform: linux-x64
-            runner: ubuntu-24.04
-            command: dist:linux
-            files: |
-              electron/dist/*.AppImage
-              electron/dist/*.tar.gz
     env:
       CSC_IDENTITY_AUTO_DISCOVERY: "false"
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           persist-credentials: false
+          ref: c4c6828c6ff9fe1eb81c5bb44b527c21c7c5bd20
 
       - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
         with:
@@ -82,51 +71,3 @@ jobs:
           if-no-files-found: error
           compression-level: 0
           overwrite: true
-
-  publish:
-    name: Publish desktop packages
-    if: github.event_name == 'release'
-    needs: build
-    runs-on: ubuntu-24.04
-    permissions:
-      contents: write
-    steps:
-      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
-        with:
-          pattern: desktop-*
-          merge-multiple: true
-          path: release-assets
-
-      - name: Upload to the triggering release
-        shell: bash
-        env:
-          GH_TOKEN: ${{ github.token }}
-          RELEASE_TAG: ${{ github.event.release.tag_name }}
-          RELEASE_ID: ${{ github.event.release.id }}
-        run: |
-          set -euo pipefail
-          shopt -s nullglob
-          files=(release-assets/*)
-          if (( ${#files[@]} != 6 )); then
-            echo "::error::Expected six desktop packages, found ${#files[@]}"
-            exit 1
-          fi
-          existing=$(gh api --paginate "repos/$GITHUB_REPOSITORY/releases/$RELEASE_ID/assets" \
-            --jq '.[] | [.name, (.digest // "")] | @tsv')
-          pending=()
-          for file in "${files[@]}"; do
-            name=${file##*/}
-            if digest=$(awk -F '\t' -v name="$name" '$1 == name { print $2; found=1 } END { exit !found }' <<< "$existing"); then
-              checksum=$(sha256sum "$file" | cut -d ' ' -f 1)
-              if [[ "$digest" != "sha256:$checksum" ]]; then
-                echo "::error::Release asset already exists with different contents: $name"
-                exit 1
-              fi
-            else
-              pending+=("$file")
-            fi
-          done
-
-          if (( ${#pending[@]} )); then
-            gh release upload --repo "$GITHUB_REPOSITORY" -- "$RELEASE_TAG" "${pending[@]}"
-          fi
